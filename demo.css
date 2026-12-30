@@ -1,0 +1,108 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Oswald;
+  src: url(oswald.woff2);
+  font-weight: 200 700;
+}
+.wa-preview {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: #25d366;
+  color: #092312;
+  font: 600 15px Inter;
+  padding: 13px;
+  cursor: pointer;
+}
+.wa-preview img {
+  width: 22px;
+}
+:focus-visible {
+  outline: 3px solid #429bff !important;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#panelTitle:focus {
+  outline: none !important;
+}
+@media (max-width: 850px) {
+  #panel .card:has(table) {
+    background: none;
+    border: 0;
+    overflow: visible;
+    padding: 0;
+  }
+  #panel table,
+  #panel tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  #panel thead {
+    display: block;
+  }
+  #panel thead tr {
+    display: block;
+    border: 0;
+  }
+  #panel th:not(:first-child) {
+    display: none;
+  }
+  #panel th:first-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  #panel th:first-child:after {
+    content: 'Seleccionar todos';
+  }
+  #panel tbody tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 12px;
+    margin-top: 10px;
+    border: 1px solid #80808070;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  #panel td {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    align-self: center;
+  }
+  #panel td:nth-child(2):before {
+    content: 'N° ';
+  }
+  #panel td:nth-child(n + 4) {
+    grid-column: 1/-1;
+  }
+  #panel td:nth-child(4):before {
+    content: 'DNI / CUIT · ';
+  }
+  #panel td:nth-child(5):before {
+    content: 'Autos del plan · ';
+  }
+  #panel .acts {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #panel .acts button {
+    min-height: 36px;
+  }
+}

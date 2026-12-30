@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="demo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="moio-512.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="moio.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>MOIO — Panel de gestión</title>
+<script src="tema-admin.js"></script>
+<link rel="stylesheet" href="carga.css">
+<style>
+:root{--bg:#F4F3F1;--surface:#fff;--text:#16161A;--muted:#6B6B73;--line:#E2E0DC;--red:#D10A2D;--red-d:#A30822;--ok:#17743F;--okbg:#E3F4EA;--warn:#805700;--warnbg:#FBF0DA;--bad:#D10A2D;--badbg:#FCE4E8;--grey:#65656F;--greybg:#ECECEE;--field:#fff;--shadow:0 1px 2px rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101012;--surface:#1A1A1E;--text:#F2F2F0;--muted:#A0A0A8;--line:#2E2E34;--field:#101012;--ok:#65D893;--warn:#F2C96D;--bad:#FF8A9B;--grey:#B8B8C2;--okbg:#12351F;--warnbg:#3A2C0C;--badbg:#3A1219;--greybg:#26262B;--shadow:none;}}
+:root[data-theme="dark"]{--bg:#101012;--surface:#1A1A1E;--text:#F2F2F0;--muted:#A0A0A8;--line:#2E2E34;--field:#101012;--ok:#65D893;--warn:#F2C96D;--bad:#FF8A9B;--grey:#B8B8C2;--okbg:#12351F;--warnbg:#3A2C0C;--badbg:#3A1219;--greybg:#26262B;--shadow:none;}
+*{box-sizing:inherit;margin:0;padding:0}html,body{height:100%}body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.5}.hidden{display:none!important}button,input,select{font:inherit;color:inherit}.chip{background:#fff;padding:6px 12px;border-radius:4px;display:inline-flex}.chip img{height:30px;display:block}.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.login-box{width:100%;max-width:340px}.login-box .chip{margin-bottom:26px;background:#000;padding:6px 12px}.login h1{font:600 30px Oswald,sans-serif;text-transform:uppercase;display:inline-block;padding-bottom:6px;border-bottom:3px solid var(--red);margin-bottom:26px}.label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.04em}input,select{width:100%;height:42px;padding:0 12px;background:var(--field);border:1px solid var(--line);border-radius:4px}input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}.btn{height:42px;padding:0 20px;border:0;border-radius:4px;font-weight:600;cursor:pointer;background:var(--red);color:#fff}.btn:hover{background:var(--red-d)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--red);background:transparent}.login .btn{width:100%;margin-top:24px}.err{color:var(--bad);font-size:13px;margin-top:12px}.hint{color:var(--muted);font-size:12px;margin-top:18px}.top{background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:12px}.top .who{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--muted)}.wrap{max-width:1180px;margin:0 auto;padding:24px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;box-shadow:var(--shadow)}.stat b{display:block;font:600 32px Oswald,sans-serif;line-height:1.1}.stat span{font-size:13px;color:var(--muted)}.stat.k-ok b{color:var(--ok)}.stat.k-warn b{color:var(--warn)}.stat.k-bad b{color:var(--bad)}.stat.k-grey b{color:var(--grey)}.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.bar .grow{flex:1;min-width:220px}.bar select{width:180px}.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;font-size:14px;min-width:980px}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}.sub{display:block;font-size:12px;color:var(--muted)}.state-select{width:auto;height:32px;border:0;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer}.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-grey{background:var(--greybg);color:var(--grey)}.bulk{display:flex;gap:10px;align-items:center;background:var(--text);color:var(--bg);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:14px;flex-wrap:wrap}.bulk button{height:32px;padding:0 12px;border-radius:4px;border:0;font-weight:600;cursor:pointer;background:#fff;color:#16161A}.acts{display:flex;gap:6px;align-items:center;white-space:nowrap}.acts button,.acts a{height:30px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:transparent;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:var(--text)}.acts button:hover,.acts a:hover{border-color:var(--red)}.acts .wa{color:var(--ok);border-color:var(--ok)}input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--red)}.banner{background:var(--warnbg);color:var(--warn);border:1px solid var(--warn);border-radius:6px;padding:10px 14px;font-size:13px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.banner button{flex-shrink:0;white-space:nowrap;height:32px;padding:0 12px;border:0;background:#9A6A00;color:#fff;border-radius:4px;cursor:pointer}.empty{padding:34px;text-align:center;color:var(--muted)}.foot{font-size:12px;color:var(--muted);margin-top:14px}.mbg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}.modal{background:var(--surface);border-radius:8px;padding:24px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto}body:has(.mbg){overflow:hidden}.modal h2{font:600 22px Oswald,sans-serif;text-transform:uppercase;margin-bottom:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}.mact{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}.rep{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.rep input{flex:1 1 120px;min-width:0}.rm{flex:0 0 36px;height:42px;border:1px solid var(--line);background:transparent;border-radius:4px;cursor:pointer;color:var(--muted)}.addr{background:none;border:0;color:var(--bad);font-weight:600;font-size:13px;cursor:pointer;padding:4px 0}.calc{background:var(--bg);border-radius:6px;padding:12px 14px;margin-top:16px;font-size:14px}.softnote{margin-top:8px;color:var(--warn);font-size:12px}@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.rep{display:grid;grid-template-columns:minmax(0,1fr) 36px}.rep input{grid-column:1}.rep .rm{grid-column:2;grid-row:1}.top .who span,.top .who strong{display:none}.acts button{height:42px}.banner{flex-wrap:wrap}.wrap{padding:16px}} 
+.top{background:#000;border-bottom:0}
+.top .who{color:#fff}
+.top .who span{color:#cfcfcf}
+.chip{background:transparent;padding:0}
+.chip img{height:34px;width:auto;display:block}
+button:disabled{cursor:default;opacity:.6}
+.bulk select{width:auto;min-width:170px;color:#111;background:#fff}
+#panelTitle{font:600 28px/1.2 Oswald,sans-serif;margin:20px 0 18px}#panelTitle:focus{outline:none}
+</style>
+<link rel="stylesheet" href="presentacion.css">
+</head>
+<body>
+<main id="login" class="hidden"><button id="loginBtn" class="btn">Volver a la demo</button><p id="loginErr"></p></main>
+<div class="wrap hidden" id="panel" role="main">
+  <div class="top">
+    <div class="chip"><img src="logo-blanco.png" alt="MOIO logo"></div>
+    <div class="who"><strong>MOIO Racing</strong><span>Panel de gestión</span><button class="btn ghost" id="themeToggle" type="button">Modo oscuro</button><button class="btn" id="logoutBtn" type="button">Salir</button></div>
+  </div>
+  <h1 id="panelTitle" tabindex="-1">Resumen de socios</h1>
+
+  <div class="stats" id="stats"></div>
+  <div class="banner hidden" id="pendingBanner">
+    <span id="pendingText"></span>
+    <button type="button" id="verPendientesBtn">Ver pendientes</button>
+  </div>
+  <div class="bulk" id="bulkActions">
+    <label for="bulkState">Estado en lote:</label>
+    <select id="bulkState">
+      <option value="Al día">Al día</option>
+      <option value="Pendiente">Pendiente</option>
+      <option value="Suspendido">Suspendido</option>
+      <option value="Baja">Baja</option>
+    </select>
+    <button type="button" id="applyBulk" disabled>Aplicar</button><span id="selectionCount" role="status" aria-live="polite">0 seleccionados</span>
+  </div>
+  <div class="bar">
+    <div class="grow">
+      <button class="btn" type="button" id="newSocioBtn">+ Nuevo socio</button>
+    </div>
+    <button class="btn ghost" type="button" id="iniciarMesBtn">Iniciar mes</button>
+    <select id="filtroEstado" aria-label="Filtrar socios por estado">
+      <option value="Todos">Todos los socios</option>
+      <option value="Sin baja">Sin baja</option>
+      <option value="Al día">Al día</option>
+      <option value="Pendiente">Pendiente</option>
+      <option value="Suspendido">Suspendido</option>
+      <option value="Baja">Baja</option>
+    </select>
+    <input autocomplete="off" id="q" type="search" placeholder="Buscar..." aria-label="Buscar socio">
+  </div>
+  <p id="iniciarMesEstado" class="foot" role="status" aria-live="polite"></p>
+  <div class="card" role="region" aria-label="Listado de socios" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th><input autocomplete="off" type="checkbox" id="checkAll" aria-label="Seleccionar todos"></th>
+          <th>N° de socio</th>
+          <th>Socio</th>
+          <th>DNI / CUIT</th>
+          <th>Autos del plan</th>
+          <th>Vehículos</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="foot">WhatsApp muestra una vista previa. No se envían avisos automáticamente. Ningún medio de pago tiene descuentos ni recargos.</p>
+</div>
+<div id="mroot"></div>
+<div id="loading" class="loading-screen hidden" role="status" aria-live="polite">
+  <div class="skeleton-shell"><div aria-hidden="true"><div class="skeleton skeleton-header"></div><div class="skeleton-grid"><div class="skeleton-card"><div class="skeleton skeleton-line skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div><div class="skeleton-card"><div class="skeleton skeleton-line skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div></div></div><p class="loading-label">Cargando el resumen de socios…</p></div>
+</div>
+
+
+
+<script src="presentacion.js"></script>
+<script src="datos.js"></script>
+
+<script>
+let BASE_PRICE = null, RECARGO = {};
+const WHATSAPP_TEMPLATES = {
+  Alta: '¡Hola, {nombre}! Te escribimos desde Administración de MOIO Racing para darte la bienvenida al Plan Socios. Tu cuenta N° {nro} fue dada de alta. ¿Conocés tus beneficios? Si querés, respondé este mensaje y te contamos.',
+  'Confirmación de pago': '¡Hola, {nombre}! Desde Administración de MOIO Racing te confirmamos que recibimos el pago de tu Plan Socios N° {nro}. ¡Gracias!',
+  'Recordatorio de pago': '¡Hola, {nombre}! Te escribimos desde Administración de MOIO Racing para avisarte que el pago de este mes de tu cuenta N° {nro} figura pendiente. Si no abonás hasta el día 10 del mes vigente ni solicitás la baja, administración puede suspender tu cuenta. Durante la suspensión no podrás usar los beneficios y el importe pendiente seguirá adeudado. Si ya pagaste, envianos el comprobante para revisar tu cuenta.',
+  'Aviso de suspensión': '¡Hola, {nombre}! Te escribimos desde Administración de MOIO Racing para avisarte que tu cuenta N° {nro} fue suspendida. Si querés saber el motivo, respondé este mensaje y te lo explicamos.',
+  'Aviso de baja': '¡Hola, {nombre}! Te escribimos desde Administración de MOIO Racing para avisarte que tu cuenta N° {nro} fue dada de baja. Si querés saber el motivo, respondé este mensaje y te lo explicamos.'
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>\"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let SOCIOS = [], db = null, T = null, formTrigger = null, saving = false, busy = false, WA_SELECCION = null;
+const ESTADOS = { activo: 'Al día', pendiente: 'Pendiente', suspendido: 'Suspendido', baja: 'Baja' };
+const PAGOS = { efectivo: 'Efectivo', transferencia: 'Transferencia', debito: 'Débito', credito: 'Crédito' };
+const codigo = (mapa, valor) => Object.keys(mapa).find(k => mapa[k] === valor);
+let versionSesion = 0;
+
+async function cargarSocios() {
+  const version = versionSesion;
+  const {socios,contactos,autos}=ejemplo.listar();
+  if (version !== versionSesion) throw new Error('Sesión finalizada');
+  SOCIOS = socios.map(s => ({ id: s.id, nro: String(s.nro_cliente), dni: s.dni, nombre: s.nombre,
+    sys: s.nro_sistema || '', mail: s.email || '', pago: PAGOS[s.forma_pago], estado: ESTADOS[s.estado],
+    cantidad_autos_plan: s.cantidad_autos_plan, actualizado_en: s.actualizado_en,
+    historial_arreglos: s.historial_arreglos || '',
+    descuento_porcentaje: Number(s.descuento_porcentaje || 0), descuento_motivo: s.descuento_motivo || '',
+    contactos: contactos.filter(c => c.socio_id === s.id).map(c => ({ nombre: c.nombre, cel: c.celular })),
+    autos: autos.filter(a => a.socio_id === s.id).map(a => ({ auto: a.descripcion, patente: a.patente, dueno: a.pertenece_a || '' }))
+  }));
+}
+async function cargarConfiguracion() {
+  BASE_PRICE=ejemplo.precio; RECARGO=Object.fromEntries(Object.values(PAGOS).map(p=>[p,0]));
+}
+function mensajeError(error) {
+  if (error.code === '23505') return 'Ya existe ese DNI/CUIT o una de las patentes. Revisá los datos.';
+  if (error.code === '40001') return 'Otra persona modificó esta cuenta. Cerrá el formulario y volvé a ingresar para cargar los datos actuales.';
+  if (error.code === '42501') return 'Tu sesión no tiene permiso para guardar. Volvé a ingresar.';
+  return 'No pudimos confirmar el guardado. Conservá lo escrito y revisá tu conexión. Si persiste, volvé a ingresar para verificar el estado de la cuenta.';
+}
+function badgeClass(estado) {
+  if (estado === 'Al día') return 'p-ok';
+  if (estado === 'Pendiente') return 'p-warn';
+  if (estado === 'Suspendido') return 'p-bad';
+  return 'p-grey';
+}
+function countState(estado) {
+  return SOCIOS.filter((s) => s.estado === estado).length;
+}
+function renderStats() {
+  const vigentes = SOCIOS.filter((s) => s.estado !== 'Baja').length;
+  const alDia = countState('Al día');
+  const pendientes = countState('Pendiente');
+  const suspendidos = countState('Suspendido');
+  const bajas = countState('Baja');
+  const stats = [
+    { label: 'Sin baja', value: vigentes, cls: 'k-ok' },
+    { label: 'Al día', value: alDia, cls: 'k-ok' },
+    { label: 'Pendientes', value: pendientes, cls: 'k-warn' },
+    { label: 'Suspendidos', value: suspendidos, cls: 'k-bad' },
+    { label: 'Bajas', value: bajas, cls: 'k-grey' }
+  ];
+  $('stats').innerHTML = stats.map((s) => `<div class="stat ${s.cls}"><b>${s.value}</b><span>${s.label}</span></div>`).join('');
+}
+function getVisible() {
+  const filtro = $('filtroEstado').value;
+  const q = $('q').value.trim().toLowerCase();
+  return SOCIOS.filter((s) => {
+    const okFilter = filtro === 'Todos' || (filtro === 'Sin baja' ? s.estado !== 'Baja' : s.estado === filtro);
+    const hay = [s.nro, s.dni, s.nombre, s.sys].join(' ').toLowerCase();
+    return okFilter && (!q || hay.includes(q));
+  });
+}
+function renderRows() {
+  const list = getVisible();
+  $('rows').innerHTML = list.length ? list.map((s) => {
+    const autos = s.autos || [];
+    const visibleAutos = autos.slice(0, 2);
+    const extra = autos.length > 2 ? `<span class="sub">+${autos.length - 2} más</span>` : '';
+    return `<tr data-id="${s.id}">
+      <td><input autocomplete="off" type="checkbox" data-id="${s.id}" aria-label="Seleccionar ${esc(s.nombre)}"></td>
+      <td>${esc(s.nro)}</td>
+      <td><div>${esc(s.nombre)}</div><span class="sub">${esc(s.sys || 'Sin código interno')}</span></td>
+      <td>${esc(s.dni)}</td>
+      <td>${esc(s.cantidad_autos_plan)}</td>
+      <td>${visibleAutos.map(a => `<div>${esc(a.auto || '')}</div>`).join('')}${extra}</td>
+      <td><select aria-label="Estado de ${esc(s.nombre)}" class="state-select ${badgeClass(s.estado)}" data-estado-id="${s.id}">
+            <option value="Al día" ${s.estado === 'Al día' ? 'selected' : ''}>Al día</option>
+            <option value="Pendiente" ${s.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+            <option value="Suspendido" ${s.estado === 'Suspendido' ? 'selected' : ''}>Suspendido</option>
+            <option value="Baja" ${s.estado === 'Baja' ? 'selected' : ''}>Baja</option>
+          </select></td>
+      <td>
+        <div class="acts">
+          <button type="button" class="wa" data-action="whatsapp" data-index="${s.id}">WhatsApp</button>
+          <button type="button" data-action="ver" data-index="${s.id}">Ver</button>
+          <button type="button" data-action="editar" data-index="${s.id}">Editar</button>
+          <button type="button" class="danger" data-action="eliminar" data-index="${s.id}">Borrar cuenta</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="8"><div class="empty">No hay socios para este filtro.</div></td></tr>`;
+  $('checkAll').checked = false;
+  updateSelection();
+}
+function updateSelection() {
+  const total = document.querySelectorAll('input[data-id]').length, n = document.querySelectorAll('input[data-id]:checked').length;
+  $('selectionCount').textContent = n === 1 ? '1 seleccionado' : `${n} seleccionados`; $('applyBulk').disabled = n === 0;
+  $('checkAll').checked = total > 0 && n === total; $('checkAll').indeterminate = n > 0 && n < total;
+}
+function renderBanner() {
+  const pendientes = SOCIOS.filter((s) => s.estado === 'Pendiente').length;
+  const date = new Date().getDate();
+  if (date > 10 && pendientes > 0) {
+    $('pendingBanner').classList.remove('hidden');
+    $('pendingText').textContent = `Pasó el día 10 y hay ${pendientes} ${pendientes === 1 ? 'socio' : 'socios'} con el pago pendiente.`;
+  } else {
+    $('pendingBanner').classList.add('hidden');
+  }
+}
+function render() {
+  renderStats();
+  renderRows();
+  renderBanner();
+}
+async function cambiarEstados(ids, nuevoEstado) {
+  if (busy || saving || !ids.length) return;
+  busy = true; $('panel').inert = true;
+  try {
+    const data=ejemplo.estado(ids,codigo(ESTADOS,nuevoEstado));
+    if (data.length !== ids.length) throw new Error('permisos');
+    await cargarSocios(); render();
+  } catch { alert('No pudimos confirmar el cambio de estado. Volvé a ingresar para consultar el estado actual.'); render(); }
+  finally { busy = false; $('panel').inert = false; }
+}
+function cambiarEstadoDirecto(id, nuevoEstado) { return cambiarEstados([id], nuevoEstado); }
+async function iniciarMes() {
+  if (busy || saving || T || $('panel').inert) return;
+  const cuentas = SOCIOS.filter(s => s.estado === 'Al día').map(s => ({id: s.id, actualizado_en: s.actualizado_en}));
+  if (!cuentas.length) { $('iniciarMesEstado').textContent = 'No hay cuentas Al día para pasar a Pendiente.'; return; }
+  if (!confirm(`¿Iniciar el mes y pasar ${cuentas.length} ${cuentas.length === 1 ? 'cuenta Al día a Pendiente' : 'cuentas Al día a Pendiente'}? Incluye las cuentas ocultas por los filtros. No cambia las pendientes, suspendidas ni bajas. No envía mensajes ni registra pagos.`)) return;
+  const version = versionSesion;
+  let confirmado = false;
+  busy = true; $('panel').inert = true; $('iniciarMesBtn').disabled = true;
+  $('iniciarMesEstado').textContent = 'Iniciando el mes…';
+  try {
+    const data=ejemplo.estado(cuentas.map(s=>s.id),'pendiente').length;
+    if (data !== cuentas.length) throw new Error('No se confirmó la cantidad de cuentas.');
+    confirmado = true;
+    await cargarSocios();
+    if (version !== versionSesion) return;
+    render();
+    $('iniciarMesEstado').textContent = `Mes iniciado: ${data} ${data === 1 ? 'cuenta pasó' : 'cuentas pasaron'} a Pendiente.`;
+  } catch (error) {
+    if (version !== versionSesion) return;
+    $('iniciarMesEstado').textContent = confirmado
+      ? 'El mes se inició, pero no pudimos actualizar el listado. Volvé a ingresar antes de hacer otro cambio.'
+      : error.code === '40001'
+        ? 'Una cuenta cambió. No se inició el mes. Volvé a ingresar para cargar los estados actuales antes de reintentar.'
+        : 'No pudimos confirmar el inicio del mes. Volvé a ingresar para revisar los estados antes de reintentar.';
+  } finally {
+    busy = false; $('panel').inert = false; $('iniciarMesBtn').disabled = false;
+  }
+}
+function applyBulk() {
+  const selected = Array.from(document.querySelectorAll('input[data-id]:checked')).map(el => el.dataset.id);
+  return cambiarEstados(selected, $('bulkState').value);
+}
+async function eliminarSocio(id) {
+  if (busy || saving) return;
+  const s = SOCIOS.find(x => x.id === id);
+  if (!s) return;
+  const respuesta = prompt(`Borrar definitivamente la cuenta N° ${s.nro} de ${s.nombre}, con sus vehículos y contactos. No se puede deshacer. Para conservarla, usá el estado Baja. Escribí ${s.nro} para confirmar:`);
+  if (respuesta !== String(s.nro)) return;
+  busy = true; $('panel').inert = true;
+  try {
+    const data=ejemplo.borrar(s.id);
+    if (data !== s.id) throw new Error('No se confirmó la eliminación.');
+    await cargarSocios(); render();
+  } catch (error) { alert(error.code === '40001' ? 'La cuenta cambió. Volvé a ingresar antes de borrarla.' : 'No pudimos confirmar la eliminación. Volvé a ingresar para revisar la cuenta.'); }
+  finally { busy = false; $('panel').inert = false; }
+}
+function plantillasWhatsApp(s) {
+  return {'Al día':['Alta','Confirmación de pago'], Pendiente:['Recordatorio de pago'], Suspendido:['Aviso de suspensión'], Baja:['Aviso de baja']}[s.estado] || [];
+}
+function numeroWhatsAppSocio(s) {
+  const cel = s.contactos?.[0]?.cel ? s.contactos[0].cel.replace(/\D/g, '') : '';
+  if (!/^\d{8,15}$/.test(cel)) return '';
+  const numero = cel.startsWith('54') ? cel : '549' + cel.replace(/^0/, '');
+  return /^\d{8,15}$/.test(numero) ? numero : '';
+}
+function mensajeWhatsApp(s, plantilla) {
+  if (!plantillasWhatsApp(s).includes(plantilla)) return '';
+  return WHATSAPP_TEMPLATES[plantilla].replaceAll('{nombre}', () => s.nombre.trim().split(/\s+/)[0]).replaceAll('{nro}', () => String(s.nro));
+}
+function actualizarWhatsApp() {
+  const s = SOCIOS.find(x => x.id === WA_SELECCION?.id);
+  const texto = s && s.estado === WA_SELECCION.estado ? mensajeWhatsApp(s, $('waPlantilla').value) : '';
+  $('waVistaPrevia').textContent = texto || 'Elegí el mensaje que querés preparar.';
+  $('waAbrir').disabled = !texto;
+}
+function abrirWhatsApp(id) {
+  if (busy || saving || T || $('panel').inert) return;
+  const s = SOCIOS.find(x => x.id === id);
+  if (!s || !plantillasWhatsApp(s).length) return;
+  const numero = numeroWhatsAppSocio(s);
+  if (!numero) { alert('Este socio no tiene un celular válido cargado.'); return; }
+  formTrigger = document.activeElement;
+  WA_SELECCION = {id: s.id, estado: s.estado};
+  const opciones = plantillasWhatsApp(s);
+  $('mroot').innerHTML = `<div class="mbg"><div class="modal mensaje-whatsapp" role="dialog" aria-modal="true" aria-labelledby="waTitulo">
+    <h2 id="waTitulo">Mensaje al socio N° ${esc(s.nro)}</h2>
+    <p class="foot">Destino: ${esc(s.contactos[0].nombre || s.nombre)} · ${esc(s.contactos[0].cel)}.</p>
+    <label class="label" for="waPlantilla">Mensaje</label>
+    <select id="waPlantilla">${opciones.length > 1 ? '<option value="" selected>Elegí un mensaje</option>' : ''}${opciones.map(p => `<option value="${esc(p)}">${esc(p === 'Alta' ? 'Bienvenida' : p)}</option>`).join('')}</select>
+    ${s.estado === 'Al día' ? '<p class="foot">Bienvenida es para un alta. Elegí Confirmación de pago solo si ya verificaste que el socio pagó.</p>' : ''}
+    <h3>Vista previa del mensaje</h3><p id="waVistaPrevia" class="historial-texto"></p>
+    <p class="foot">La demo solo muestra una vista previa. Esta acción no cambia la cuenta ni registra un pago.</p>
+    <div class="mact"><button class="btn ghost" type="button" data-action="cerrar">Cancelar</button><button class="btn" id="waAbrir" type="button" data-action="enviarWhatsApp" disabled>Cerrar vista previa</button></div>
+  </div></div>`;
+  $('panel').inert = true; actualizarWhatsApp(); $('waPlantilla').focus();
+}
+function enviarWhatsApp() {
+  const s = SOCIOS.find(x => x.id === WA_SELECCION?.id);
+  if (busy || saving || !s || s.estado !== WA_SELECCION.estado) return;
+  const text = mensajeWhatsApp(s, $('waPlantilla').value), numero = numeroWhatsAppSocio(s);
+  if (!text || !numero) return;
+  closeForm();
+}
+async function mostrarPanelAutorizado(version) {
+  
+  await cargarConfiguracion(); await cargarSocios();
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (version !== versionSesion) throw new Error('Sesión finalizada. Volvé a ingresar.');
+    render(); $('login').classList.add('hidden'); $('panel').classList.remove('hidden'); $('panelTitle').focus(); 
+}
+function restaurarSesion(){mostrarPanelAutorizado(versionSesion)}
+function limpiarPanel(){restaurarSesion()}
+$('loginBtn').onclick=restaurarSesion;
+$('logoutBtn').onclick=()=>parent.document.getElementById('demo')?.close();
+
+$('mroot').addEventListener('keydown', event => {
+  if (event.key === 'Escape') return closeForm();
+  if (event.key !== 'Tab') return;
+  const controls = [...$('mroot').querySelectorAll('input,select,textarea,button')];
+  const target = event.shiftKey ? controls.at(-1) : controls[0];
+  if (document.activeElement === (event.shiftKey ? controls[0] : controls.at(-1))) { event.preventDefault(); target.focus(); }
+});
+$('newSocioBtn').addEventListener('click', () => openForm());
+$('iniciarMesBtn').addEventListener('click', iniciarMes);
+$('applyBulk').addEventListener('click', applyBulk);
+$('verPendientesBtn').addEventListener('click', () => { $('filtroEstado').value = 'Pendiente'; render(); });
+$('checkAll').addEventListener('change', (event) => {
+  document.querySelectorAll('input[data-id]').forEach((el) => { el.checked = event.target.checked; });
+  updateSelection();
+});
+$('filtroEstado').addEventListener('change', renderRows);
+$('q').addEventListener('input', renderRows);
+
+function cuotaDetalleSocio(s) {
+  if (!Number.isFinite(BASE_PRICE) || RECARGO[s.pago] !== 0) return '<p>Importe no disponible: falta actualizar la configuración del precio o de la forma de pago.</p>';
+  const descuento = Number(s.descuento_porcentaje || 0);
+  const c = MOIO_UI.cuota(s.cantidad_autos_plan, BASE_PRICE, descuento, RECARGO[s.pago]);
+  const importe = v => esc(MOIO_UI.dinero(v));
+  return `<dl class="cuota-detalle">
+    <div><dt>${esc(s.cantidad_autos_plan)} autos × ${importe(BASE_PRICE)}</dt><dd>${importe(c.base)}</dd></div>
+    <div><dt>Descuento especial (${esc(descuento)}%)</dt><dd>− ${importe(c.descuento)}</dd></div>
+    <div><dt>Subtotal</dt><dd>${importe(c.subtotal)}</dd></div>
+    <div><dt>Forma de pago</dt><dd>${esc(s.pago)}</dd></div>
+    <div class="cuota-total"><dt>Total mensual</dt><dd>${importe(c.total)}</dd></div>
+  </dl>${descuento > 0 ? `<p class="promo-nota"><strong>Promoción:</strong> ${esc(s.descuento_motivo)}</p>` : '<p class="foot">Sin promoción especial aplicada.</p>'}
+  <p class="foot">El medio de pago no tiene descuentos ni recargos. No es un comprobante de pago.</p>`;
+}
+function verSocio(id) {
+  if (saving || busy) return;
+  const s = SOCIOS.find(x => x.id === id);
+  if (!s) return;
+  formTrigger = document.activeElement; T = null;
+  const dato = (titulo, valor) => `<div><dt>${esc(titulo)}</dt><dd>${esc(valor || 'No informado')}</dd></div>`;
+  $('mroot').innerHTML = `<div class="mbg"><div class="modal detalle-socio" role="dialog" aria-modal="true" aria-labelledby="detalleTitle">
+    <h2 id="detalleTitle" tabindex="-1">Detalles del socio · N° ${esc(s.nro)}</h2>
+    <p class="foot">Vista de consulta. Para cambiar datos, elegí Editar socio.</p>
+    <h3>Cuenta</h3><dl class="detalle-datos">
+      ${dato('Titular o razón social', s.nombre)}${dato('DNI / CUIT', s.dni)}
+      ${dato('Código interno del taller', s.sys)}${dato('Estado', s.estado)}
+      ${dato('Correo electrónico', s.mail)}${dato('Forma de pago', s.pago)}
+      ${dato('Cantidad de autos del plan', String(s.cantidad_autos_plan))}
+    </dl>
+    <h3>Celulares</h3>${s.contactos?.length ? `<ul class="detalle-lista">${s.contactos.map(c => `<li><strong>${esc(c.cel)}</strong><p>Pertenece a: ${esc(c.nombre || 'No informado')}</p></li>`).join('')}</ul>` : '<p>No hay celulares cargados.</p>'}
+    <h3>Vehículos</h3>${s.autos?.length ? `<ul class="detalle-lista">${s.autos.map(a => `<li><strong>${esc(a.auto)}</strong><div>${MOIO_UI.patente(a.patente)}</div><p>Pertenece a: ${esc(a.dueno || 'No informado')}</p></li>`).join('')}</ul>` : '<p>No hay vehículos cargados.</p>'}
+    <h3>Cuota mensual</h3>${cuotaDetalleSocio(s)}
+    <h3>Historial de arreglos</h3><p class="historial-texto">${esc(s.historial_arreglos?.trim() ? s.historial_arreglos : 'Todavía no hay arreglos registrados.')}</p>
+    <div class="mact"><button class="btn ghost" type="button" data-action="cerrar">Cerrar</button><button class="btn" type="button" data-action="editarDetalle" data-index="${esc(s.id)}">Editar socio</button></div>
+  </div></div>`;
+  $('panel').inert = true; $('detalleTitle').focus();
+}
+function editarDesdeDetalle(id) {
+  const origen = formTrigger;
+  openForm(id); formTrigger = origen;
+  $('f-dni').focus();
+}
+
+function openForm(id) {
+  formTrigger = document.activeElement;
+  const existente = SOCIOS.find((x) => x.id === id);
+  const s = existente || {
+    id: crypto.randomUUID(),
+    nro: '',
+    sys: '',
+    dni: '',
+    nombre: '',
+    mail: '',
+    pago: 'Efectivo',
+    estado: 'Al día',
+    cantidad_autos_plan: 1,
+    contactos: [{ nombre: '', cel: '' }],
+    autos: [{ auto: '', patente: '', dueno: '' }]
+  };
+  T = JSON.parse(JSON.stringify(s));
+  T.__nuevo = !existente;
+  renderForm();
+}
+function renderForm(focusRow) {
+  const previous = $('mroot').querySelector('.modal'), scroll = previous?.scrollTop || 0;
+  $('mroot').innerHTML = `<div class="mbg"><div class="modal modal-form" role="dialog" aria-modal="true" aria-labelledby="formTitle"><div class="form-header"><div class="form-actions"><button class="btn ghost" type="button" data-action="cerrar">Cancelar cambios</button><button class="btn" type="button" data-action="guardar">Guardar cambios</button></div><h2 id="formTitle">${T.__nuevo ? 'Nuevo socio' : 'Editar socio'} · N° ${esc(T.nro || 'Se asigna al guardar')}</h2></div><div class="grid"><div><label class="label" for="f-dni">DNI / CUIT</label><input autocomplete="off" id="f-dni" inputmode="numeric" maxlength="11" value="${esc(T.dni)}"></div><div><label class="label" for="f-sys">Código interno del taller</label><input autocomplete="off" id="f-sys" value="${esc(T.sys)}"></div><div class="full"><label class="label" for="f-nombre">Titular o razón social</label><input autocomplete="off" id="f-nombre" value="${esc(T.nombre)}"></div><div class="full"><label class="label" for="f-mail">Correo electrónico (opcional)</label><input autocomplete="off" id="f-mail" type="email" autocomplete="email" value="${esc(T.mail)}"><p class="foot">Podés agregarlo o modificarlo al editar la cuenta. No se envían correos automáticamente.</p></div><div><label class="label" for="f-pago">Forma de pago</label><select id="f-pago" ><option ${T.pago === 'Efectivo' ? 'selected' : ''}>Efectivo</option><option ${T.pago === 'Transferencia' ? 'selected' : ''}>Transferencia</option><option ${T.pago === 'Débito' ? 'selected' : ''}>Débito</option><option ${T.pago === 'Crédito' ? 'selected' : ''}>Crédito</option></select></div><div><label class="label" for="f-estado">Estado</label><select id="f-estado"><option ${T.estado === 'Al día' ? 'selected' : ''}>Al día</option><option ${T.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option><option ${T.estado === 'Suspendido' ? 'selected' : ''}>Suspendido</option><option ${T.estado === 'Baja' ? 'selected' : ''}>Baja</option></select></div><div class="full"><label class="label" for="f-cantidad-autos-plan">Cantidad de autos del plan</label><input autocomplete="off" id="f-cantidad-autos-plan" type="number" min="1" value="${esc(T.cantidad_autos_plan ?? 1)}" ></div><div class="full"><h3>Descuento especial de esta cuenta</h3><label class="label" for="f-descuento">Descuento (%)</label><input autocomplete="off" id="f-descuento" type="number" min="0" max="100" step="0.01" value="${esc(T.descuento_porcentaje || 0)}"><label class="label" for="f-descuento-motivo">Motivo visible para el socio</label><input autocomplete="off" id="f-descuento-motivo" maxlength="200" value="${esc(T.descuento_motivo || '')}" placeholder="Describí la promoción acordada"><p class="foot">Manual por cuenta. Se mantiene hasta que lo cambies o lo dejes en 0%. No es un descuento por el medio de pago. No depende automáticamente de los vehículos.</p></div><div class="full"><label class="label" for="f-historial">Historial de arreglos</label><textarea id="f-historial" rows="8" maxlength="20000" aria-describedby="historialAyuda">${esc(T.historial_arreglos || '')}</textarea><p class="foot" id="historialAyuda">El socio puede leer todo este texto. Escribí solo información para compartir con él. Máximo 20.000 caracteres.</p></div></div><label class="label">Celulares</label>${(T.contactos || [{ nombre: '', cel: '' }]).map((c, i) => `<div class="rep"><input autocomplete="off" value="${esc(c.nombre)}" placeholder="Pertenece a" aria-label="Titular del celular ${i + 1}"><input autocomplete="off" value="${esc(c.cel)}" placeholder="Celular" type="tel" aria-label="Celular ${i + 1}"><button class="rm" type="button" aria-label="Quitar celular ${i + 1}" data-action="quitarCelular" data-index="${i}">×</button></div>`).join('')} <button class="addr" type="button" data-action="agregarCelular">+ Agregar celular</button><label class="label">Vehículos</label>${(T.autos || [{ auto: '', patente: '', dueno: '' }]).map((a, i) => `<div class="rep"><input autocomplete="off" value="${esc(a.auto)}" placeholder="Descripción del vehículo" aria-label="Descripción del vehículo ${i + 1}" ><input autocomplete="off" data-patente="${i}" value="${esc(a.patente)}" placeholder="Patente" aria-label="Patente del vehículo ${i + 1}"><input autocomplete="off" value="${esc(a.dueno)}" placeholder="Pertenece a" aria-label="Titular del vehículo ${i + 1}"><button class="rm" type="button" aria-label="Quitar vehículo ${i + 1}" data-action="quitarAuto" data-index="${i}">×</button><div class="preview-patente" data-preview="${i}">${MOIO_UI.patente(a.patente)}</div></div>`).join('')} <button class="addr" type="button" data-action="agregarAuto">+ Agregar auto</button><div class="calc" id="calcBox"></div><div class="softnote hidden" id="planWarning"></div><p class="err hidden" id="formErr" role="alert"></p></div></div>`;
+  updateCalc();
+  const modal = $('mroot').querySelector('.modal');
+  $('panel').inert = true;
+  if (Number.isInteger(focusRow)) modal.querySelectorAll('.rep')[focusRow].querySelector('input').focus();
+  else { if (!previous) $('f-dni').focus(); modal.scrollTop = scroll; }
+}
+function closeForm() { if (saving) return; $('mroot').innerHTML = ''; T = null; WA_SELECCION = null; $('panel').inert = false; (formTrigger?.isConnected ? formTrigger : $('newSocioBtn')).focus(); }
+function syncForm() {
+  if (!T) return;
+  T.dni = $('f-dni').value.trim();
+  T.sys = $('f-sys').value.trim();
+  T.nombre = $('f-nombre').value.trim();
+  T.mail = $('f-mail').value.trim();
+  T.historial_arreglos = $('f-historial').value;
+  T.pago = $('f-pago').value;
+  T.estado = $('f-estado').value;
+  T.cantidad_autos_plan = Number($('f-cantidad-autos-plan').value);
+  T.descuento_porcentaje = Number($('f-descuento').value);
+  T.descuento_motivo = $('f-descuento-motivo').value.trim();
+  T.contactos = Array.from(document.querySelectorAll('.rep')).slice(0, T.contactos.length || 1).map((r, i) => ({ nombre: r.children[0].value.trim(), cel: r.children[1].value.trim() }));
+  T.autos = Array.from(document.querySelectorAll('.rep')).slice((T.contactos.length || 1)).map((r, i) => ({ auto: r.children[0].value.trim(), patente: r.children[1].value.trim(), dueno: r.children[2].value.trim() }));
+}
+function updateCalc() {
+  if (!T) return;
+  const autos = Array.from(document.querySelectorAll('.rep')).slice((T.contactos || []).length || 1).map((r) => ({ auto: r.children[0].value.trim(), patente: r.children[1].value.trim(), dueno: r.children[2].value.trim() }));
+  T.autos = autos;
+  const cantidad = Number($('f-cantidad-autos-plan').value);
+  if (!Number.isSafeInteger(cantidad) || cantidad < 1) { $('calcBox').textContent = 'Ingresá una cantidad entera de autos mayor o igual a 1.'; return; }
+  const base = cantidad * BASE_PRICE;
+  const recargo = RECARGO[$('f-pago').value];
+  if (recargo !== 0) { $('calcBox').textContent = 'Falta actualizar la configuración: el medio de pago no debe modificar el importe.'; return; }
+  const descuento = Number($('f-descuento').value);
+  if (!Number.isFinite(descuento) || descuento < 0 || descuento > 100) { $('calcBox').textContent = 'Ingresá un descuento entre 0 y 100%.'; return; }
+  const detalle = MOIO_UI.cuota(cantidad, BASE_PRICE, descuento, recargo);
+  const total = detalle.total;
+  const diff = cantidad !== (autos.filter((a) => a.auto || a.patente).length || 0);
+  $('calcBox').innerHTML = `<b>Plan:</b> ${cantidad} ${cantidad === 1 ? 'auto' : 'autos'} · <b>Base:</b> $ ${base.toLocaleString('es-AR')} · <b>Descuento:</b> ${descuento}% (− ${MOIO_UI.dinero(detalle.descuento)}) · <b>Forma de pago:</b> ${esc($('f-pago').value)} (sin descuentos ni recargos) · <b>Total mensual:</b> $ ${Number(total).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  if (diff) {
+    $('planWarning').textContent = 'La cantidad del plan difiere de la cantidad de vehículos cargados.';
+    $('planWarning').classList.remove('hidden');
+  } else {
+    $('planWarning').classList.add('hidden');
+  }
+}
+function changeRows(kind, index) {
+  if (!T || saving) return;
+  syncForm();
+  const rows = T[kind], empty = kind === 'contactos' ? { nombre: '', cel: '' } : { auto: '', patente: '', dueno: '' };
+  if (index === undefined) rows.push(empty);
+  else { rows.splice(index, 1); if (!rows.length) rows.push(empty); }
+  renderForm((kind === 'autos' ? T.contactos.length : 0) + Math.min(index ?? rows.length - 1, rows.length - 1));
+}
+async function saveForm() {
+  if (!T || saving) return;
+  syncForm();
+  const e = $('formErr');
+  const dni = $('f-dni').value.trim();
+  const nombre = $('f-nombre').value.trim();
+  const contacts = (T.contactos || []).filter(c => c.nombre || c.cel);
+  const autos = (T.autos || []).filter(a => a.auto || a.patente || a.dueno);
+  const cantidad = Number($('f-cantidad-autos-plan').value);
+  const mail = $('f-mail').value.trim();
+  const patentes = autos.map(a => a.patente.replace(/\s/g, '').toUpperCase());
+  const error = !dni || !nombre ? 'El DNI / CUIT y el titular o razón social son obligatorios.'
+    : !/^\d{7,11}$/.test(dni) ? 'El DNI / CUIT debe tener entre 7 y 11 dígitos.'
+    : SOCIOS.some(x => x.dni === dni && x.id !== T.id) ? 'Ya existe un socio con ese DNI / CUIT.'
+    : !Number.isSafeInteger(cantidad) || cantidad < 1 ? 'La cantidad de autos debe ser un entero mayor o igual a 1.'
+    : !Number.isFinite(T.descuento_porcentaje) || T.descuento_porcentaje < 0 || T.descuento_porcentaje > 100 || Math.abs(T.descuento_porcentaje * 100 - Math.round(T.descuento_porcentaje * 100)) > 0.000001 ? 'Ingresá un descuento válido entre 0 y 100%.'
+    : T.descuento_motivo.length > 200 || (T.descuento_porcentaje > 0 && !T.descuento_motivo) ? 'Describí el motivo de la promoción (hasta 200 caracteres).'
+    : T.historial_arreglos.length > 20000 ? 'El historial admite hasta 20.000 caracteres.'
+    : mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail) ? 'Ingresá un correo electrónico válido.'
+    : !Object.hasOwn(RECARGO, T.pago) || !['Al día', 'Pendiente', 'Suspendido', 'Baja'].includes(T.estado) ? 'Elegí una forma de pago y un estado válidos.'
+    : !contacts.length || contacts.some(c => !c.nombre || !/^\d{8,15}$/.test(c.cel.replace(/\D/g, ''))) ? 'Cargá al menos un celular válido (8 a 15 dígitos) y a quién pertenece.'
+    : !autos.length || autos.some(a => !a.auto || !a.patente) ? 'Completá descripción y patente de cada vehículo.'
+    : new Set(patentes).size !== patentes.length || SOCIOS.some(s => s.id !== T.id && s.autos.some(a => patentes.includes(a.patente.replace(/\s/g, '').toUpperCase()))) ? 'Hay una patente repetida.' : '';
+  if (error) { e.textContent = error; e.classList.remove('hidden'); e.scrollIntoView({block:'nearest'}); return; }
+  saving = true;
+  const modal = $('mroot').querySelector('.modal'); modal.inert = true;
+  try {
+    const { error } = ejemplo.guardar({
+      p_id: T.id, p_actualizado_en: T.__nuevo ? null : T.actualizado_en,
+      p_datos: { dni: T.dni, nombre: T.nombre, email: T.mail || null, historial_arreglos: T.historial_arreglos, nro_sistema: T.sys || null,
+        forma_pago: codigo(PAGOS, T.pago), estado: codigo(ESTADOS, T.estado), cantidad_autos_plan: cantidad,
+        descuento_porcentaje: T.descuento_porcentaje, descuento_motivo: T.descuento_motivo },
+      p_contactos: contacts.map(c => ({ nombre: c.nombre, celular: c.cel })),
+      p_vehiculos: autos.map(a => ({ descripcion: a.auto, patente: a.patente, pertenece_a: a.dueno || null }))
+    });
+    if (error) throw error;
+  } catch (error) {
+    e.textContent = mensajeError(error); e.classList.remove('hidden'); e.scrollIntoView({block:'nearest'});
+    return;
+  } finally { saving = false; modal.inert = false; }
+  closeForm();
+  try { await cargarSocios(); render(); }
+  catch { limpiarPanel(); $('loginErr').textContent = 'Se guardó la cuenta, pero no pudimos actualizar el resumen. Volvé a ingresar.'; $('loginErr').classList.remove('hidden'); }
+}
+
+const acciones = { ver: verSocio, editarDetalle: editarDesdeDetalle, eliminar: eliminarSocio, whatsapp: abrirWhatsApp, enviarWhatsApp, editar: openForm, quitarCelular: i => changeRows('contactos', i), quitarAuto: i => changeRows('autos', i), agregarCelular: () => changeRows('contactos'), agregarAuto: () => changeRows('autos'), cerrar: closeForm, guardar: saveForm };
+for (const id of ['rows', 'mroot']) $(id).addEventListener('click', event => {
+  if (event.target.classList.contains('mbg')) {
+    if (!T) closeForm();
+    return;
+  }
+  const boton = event.target.closest('button[data-action]');
+  if (boton && Object.hasOwn(acciones, boton.dataset.action)) acciones[boton.dataset.action](['ver', 'editarDetalle', 'editar', 'whatsapp', 'eliminar'].includes(boton.dataset.action) ? boton.dataset.index : Number(boton.dataset.index));
+});
+$('rows').addEventListener('change', event => {
+  if (event.target.matches('input[data-id]')) updateSelection();
+  if (event.target.matches('select[data-estado-id]')) cambiarEstadoDirecto(event.target.dataset.estadoId, event.target.value);
+});
+$('mroot').addEventListener('input', event => {
+  if (event.target.matches('[data-patente]')) {
+    const preview = $('mroot').querySelector(`[data-preview="${event.target.dataset.patente}"]`);
+    if (preview) preview.innerHTML = MOIO_UI.patente(event.target.value);
+  }
+  if (event.target.matches('#f-cantidad-autos-plan, #f-pago, #f-descuento, .rep input')) updateCalc();
+});
+$('mroot').addEventListener('change', event => {
+  if (event.target.id === 'waPlantilla' && WA_SELECCION) actualizarWhatsApp();
+});
+
+window.MOIO_TEMA?.enlazar($('themeToggle'));
+renderStats();
+renderRows();
+restaurarSesion();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="demo.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="moio-512.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="moio.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Portal de Socios | Taller MOIO Racing</title>
+<link rel="stylesheet" href="carga.css">
+<style>
+:root{--bg:#F4F3F1;--surface:#fff;--text:#16161A;--muted:#6B6B73;--line:#E2E0DC;--red:#D10A2D;--red-d:#A30822;--ok:#17743F;--okbg:#E3F4EA;--warn:#805700;--warnbg:#FBF0DA;--bad:#D10A2D;--badbg:#FCE4E8;--grey:#65656F;--greybg:#ECECEE;--field:#fff;--shadow:0 1px 2px rgba(0,0,0,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101012;--surface:#1A1A1E;--text:#F2F2F0;--muted:#A0A0A8;--line:#2E2E34;--field:#101012;--ok:#65D893;--warn:#F2C96D;--bad:#FF8A9B;--grey:#B8B8C2;--okbg:#12351F;--warnbg:#3A2C0C;--badbg:#3A1219;--greybg:#26262B;--shadow:none;}}
+:root[data-theme="dark"]{--bg:#101012;--surface:#1A1A1E;--text:#F2F2F0;--muted:#A0A0A8;--line:#2E2E34;--field:#101012;--ok:#65D893;--warn:#F2C96D;--bad:#FF8A9B;--grey:#B8B8C2;--okbg:#12351F;--warnbg:#3A2C0C;--badbg:#3A1219;--greybg:#26262B;--shadow:none;}
+*{box-sizing:inherit;margin:0;padding:0}html{height:100%}body{min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.5}.hidden{display:none!important}button,input,select{font:inherit;color:inherit}.chip{background:#fff;padding:6px 12px;border-radius:4px;display:inline-flex}.chip img{height:30px;display:block}.racing-login{position:relative;isolation:isolate;display:flex;min-height:100vh;min-height:100svh;background:#000;color:#fff}.visual-panel{position:absolute;top:0;bottom:0;left:34%;width:66%;z-index:0;clip-path:polygon(12.12% 0,100% 0,100% 100%,0 100%);background:#D10A2D url("dodge1.jpg") center/cover no-repeat;background-size:cover}.login-panel{position:relative;z-index:1;display:flex;width:42%;min-height:100vh;min-height:100svh;align-items:center;background:#000;clip-path:polygon(0 0,100% 0,81% 100%,0 100%)}.login-content{width:70%;max-width:480px;margin-left:8%;padding:52px 0 56px}.brand-logo{display:block;width:100%;height:auto;margin:0 0 18px;filter:brightness(0) invert(1)}.racing-login h1{margin:0 0 10px;font:600 34px/1.1 Oswald,sans-serif;text-transform:uppercase;border:0;padding:0;display:block}.racing-login label{display:block;font-size:14px;font-weight:500;color:#fff;text-transform:none;letter-spacing:0;margin:20px 0 0}.racing-login input{width:100%;height:52px;padding:12px 0;border:0;border-bottom:1px solid #fff;border-radius:0;background:transparent;color:#fff;font:500 18px Inter,sans-serif}.racing-login input::placeholder{color:rgba(255,255,255,.58)}.racing-login input:focus,.racing-login input:focus-visible{outline:2px solid #fff;outline-offset:4px}.racing-login .err{color:#FF8A9B;font-size:14px;margin-top:12px}.btn{height:42px;padding:0 20px;border:0;border-radius:4px;font-weight:600;cursor:pointer;background:var(--red);color:#fff}.btn:hover{background:var(--red-d)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--red);background:transparent}.racing-login .btn{width:100%;margin-top:18px}.subtext{margin-top:12px;font-size:12px;color:rgba(255,255,255,.72)}.account:focus{outline:none}.account{max-width:1040px;margin:0 auto;padding:28px 18px 54px}.account .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;box-shadow:var(--shadow)}.banner{background:var(--okbg);border:1px solid rgba(30,138,76,.4);color:var(--ok);border-radius:8px;padding:18px 20px;margin-bottom:18px}.banner.warn{background:var(--warnbg);border-color:rgba(154,106,0,.35);color:var(--warn)}.banner.bad{background:var(--badbg);border-color:rgba(209,10,45,.35);color:var(--bad)}.banner.grey{background:var(--greybg);border-color:rgba(138,138,146,.35);color:var(--grey)}.banner b{display:block;font:600 26px/1.1 Oswald,sans-serif;text-transform:uppercase;margin-bottom:6px;letter-spacing:.04em}.banner span{font-size:14px}.kv{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.kv:last-child{border-bottom:0}.kv span:first-child{color:var(--muted)}.kv span:last-child{font-weight:600;text-align:right}.wa-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.wa-list a,.wa-list [aria-disabled]{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;border:1px solid var(--red);border-radius:4px;background:transparent;color:var(--bad);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}.wa-list a:hover{background:var(--badbg)}.wa-list [aria-disabled]{height:auto;min-height:42px;color:var(--muted);border-color:var(--line);white-space:normal;text-align:center;padding:10px 18px}.foot{margin-top:18px;color:var(--muted);font-size:12px}@media(max-width:759px){.racing-login{flex-direction:column}.visual-panel{position:relative;inset:auto;left:auto;width:100%;height:32svh;min-height:230px;max-height:300px;clip-path:none}.login-panel{width:100%;min-height:0;flex:1;align-items:flex-start;clip-path:none}.login-content{width:calc(100% - 56px);max-width:520px;margin:0 28px;padding:40px 0 48px}.account{padding:18px 14px 42px}.wa-list a,.wa-list [aria-disabled]{width:100%}}
+.account-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px;margin-bottom:20px;background:#000;color:#fff;border-radius:8px}.account-brand{display:flex;align-items:center;gap:20px}.account-brand img{display:block;width:132px;height:auto}.account-head h1{font:600 28px/1.1 Oswald,sans-serif}.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cfcfcf;margin-bottom:4px}.account-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);gap:20px}.account-main,.account-side{display:grid;align-content:start;gap:20px}.account h2{font:600 24px/1.2 Oswald,sans-serif;margin-bottom:12px}.account h3{font-size:15px;margin:20px 0 6px}.account p,.plan-steps{font-size:14px;line-height:1.65}.account .card>p+p{margin-top:12px}.account .kv{align-items:center;border:0;padding:0 0 16px}.socio-number{font:600 34px/1 Oswald,sans-serif}.plan-steps{padding-left:20px;margin-top:18px}.plan-steps li+li{margin-top:14px}.account-side .wa-list{margin-top:12px}.account-side .wa-list>*{width:100%;white-space:normal;text-align:center;height:auto;min-height:42px;padding:10px 12px}.account address{font-style:normal;font-size:13px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}.account .foot{font-size:12px}@media(max-width:759px){.account-grid{grid-template-columns:1fr}.account-head{padding:16px}.account-brand{gap:12px}.account-brand img{width:100px}.account-head h1{font-size:24px}.account-head .btn{padding:0 14px}.account .card{padding:20px}}
+.vehicle-list{list-style:none;margin-top:16px}.vehicle-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;border-top:1px solid var(--line);padding:16px 0}.vehicle-item h3{margin:0;overflow-wrap:anywhere}.vehicle-item p{grid-column:1/-1;color:var(--muted)}.plate{font-weight:700;white-space:nowrap}.loading-screen.hidden{display:none}
+</style>
+<link rel="stylesheet" href="presentacion.css">
+<link rel="stylesheet" href="portal-mobile.css">
+</head>
+<body>
+<main class="racing-login" id="entry">
+  <section class="visual-panel" aria-hidden="true"></section>
+  <section class="login-panel">
+    <div class="login-content">
+      <img class="brand-logo" src="logo-blanco.png" alt="Logo MOIO" aria-hidden="true">
+      <h1>Mi cuenta</h1>
+      <label for="dni">DNI / CUIT del titular</label>
+      <input id="dni" name="dni" type="text" required minlength="7" inputmode="numeric" autocomplete="off" maxlength="11" enterkeyhint="go" aria-describedby="dni-help lerr" aria-invalid="false" placeholder="Ingresá tu DNI o CUIT">
+      <button class="btn" id="enter" type="button">Ingresar</button>
+      <div class="err hidden" id="lerr" role="alert" aria-atomic="true" tabindex="-1"></div>
+      <div class="subtext" id="dni-help">Demo · Usá el documento de ejemplo.</div>
+      <p class="subtext">En el portal del Plan Socios de Taller MOIO Racing, en La Tablada, podés consultar el estado del plan, tu cuota y los vehículos de tu cuenta.</p>
+    </div>
+  </section>
+</main>
+<section class="account hidden" id="cuenta" tabindex="-1" aria-label="Mi cuenta de socio">
+  <div id="cbody"></div>
+</section>
+<div id="loading" class="loading-screen hidden" role="status" aria-live="polite">
+  <div class="skeleton-shell"><div aria-hidden="true"><div class="skeleton skeleton-header"></div><div class="skeleton-grid"><div class="skeleton-card"><div class="skeleton skeleton-line skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div><div class="skeleton-card"><div class="skeleton skeleton-line skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-block"></div></div></div></div><p class="loading-label">Cargando tu cuenta…</p></div>
+</div>
+
+<script src="presentacion.js"></script>
+<script src="datos.js"></script>
+<script>
+const WHATSAPP_ADMIN = "00000000", WHATSAPP_TURNOS = "00000001";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>\"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const waDisponible = numero => /^\d{8,15}$/.test(numero);
+const wa = (numero,text,label) => '<button class="wa-preview" data-text="'+esc(text)+'"><img src="whats.png" alt="">'+esc(label)+'</button>';
+document.addEventListener("click",e=>{const b=e.target.closest(".wa-preview");if(b)alert("Vista previa de WhatsApp · Demo sin envío\n\n"+b.dataset.text)});
+const fail = (msg, campoInvalido = false) => {
+  $("dni").setAttribute('aria-invalid', String(campoInvalido));
+  $("lerr").classList.remove("hidden"); $("lerr").textContent = msg;
+  if (!$("entry").inert) (campoInvalido ? $("dni") : $("lerr")).focus();
+};
+function estadoBanner(estado) {
+  const map = {
+    "Al día": { className: "banner", title: "Al día", body: "Podés usar los beneficios en mano de obra del taller.", next: "Pedí un turno con tu número de socio. Consultá el descuento antes de confirmar el trabajo." },
+    Pendiente: { className: "banner warn", title: "Pago pendiente", body: "El pago de este mes figura pendiente.", next: "Si ya pagaste, avisale a administración. Si todavía no pagaste, consultá cómo abonar." },
+    Suspendido: { className: "banner bad", title: "Plan suspendido", body: "Los beneficios del plan están suspendidos por falta de pago.", next: "Consultá con administración cómo regularizar tu cuenta y volver a usar los beneficios." },
+    Baja: { className: "banner grey", title: "Plan dado de baja", body: "Tu cuenta conserva su número de socio.", next: "Para reactivar el plan, comunicate con administración." }
+  };
+  return map[estado];
+}
+async function entrar() {
+  if ($("entry").inert) return;
+  const dni = $("dni").value.trim();
+  if (!/^[0-9]{7,11}$/.test(dni)) return fail("Escribí un DNI/CUIT de 7 a 11 números, sin puntos ni guiones.", true);
+  $("lerr").textContent = ""; $("lerr").classList.add("hidden");
+  $("dni").setAttribute("aria-invalid", "false"); $("entry").setAttribute("aria-busy", "true");
+  $("enter").textContent = "Consultando…";
+  $("loading").classList.remove("hidden"); $("enter").disabled = true; $("entry").inert = true;
+  try {
+    const data = ejemplo.consultar(dni);
+    if(!data) return fail("Usá el documento de ejemplo o el que creaste en el panel.",true);
+    const estados = { activo: 'Al día', pendiente: 'Pendiente', suspendido: 'Suspendido', baja: 'Baja' };
+    if (!Object.hasOwn(estados, data.estado) || !Array.isArray(data.vehiculos) || !Number.isInteger(data.nro_cliente) || !Number.isInteger(data.cantidad_autos_plan)) throw new Error('respuesta');
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    mostrar({ nro: data.nro_cliente, estado: estados[data.estado], cantidad_autos_plan: data.cantidad_autos_plan, vehiculos: data.vehiculos, historial_arreglos: data.historial_arreglos, cuota: data.cuota });
+    $("dni").value = '';
+  } catch { fail("No pudimos conectarnos para consultar tu cuenta. Revisá tu conexión e intentá de nuevo."); }
+  finally {
+    $("loading").classList.add("hidden"); $("enter").disabled = false; $("enter").textContent = "Ingresar";
+    $("entry").inert = false; $("entry").setAttribute("aria-busy", "false");
+    if ($("lerr").textContent) ($("dni").getAttribute("aria-invalid") === "true" ? $("dni") : $("lerr")).focus();
+  }
+}
+function detalleCuota(c, cantidad) {
+  if (!c || c.recargo_porcentaje !== 0 || c.recargo_importe !== 0 || !['precio_por_auto','base','descuento_porcentaje','descuento_importe','subtotal','recargo_porcentaje','recargo_importe','total'].every(k => typeof c[k] === 'number' && Number.isFinite(c[k]) && c[k] >= 0)) return '<p>Tu cuota todavía no está disponible. Consultá con administración.</p>';
+  const moneda = MOIO_UI.dinero;
+  const pagos = { efectivo:'Efectivo', transferencia:'Transferencia', debito:'Débito', credito:'Crédito' };
+  return `<dl class="cuota-detalle">
+    <div><dt>${esc(cantidad)} ${cantidad === 1 ? 'auto' : 'autos'} × ${esc(moneda(c.precio_por_auto))}</dt><dd>${esc(moneda(c.base))}</dd></div>
+    <div><dt>Descuento especial (${esc(c.descuento_porcentaje)}%)</dt><dd>− ${esc(moneda(c.descuento_importe))}</dd></div>
+    <div><dt>Subtotal</dt><dd>${esc(moneda(c.subtotal))}</dd></div>
+    <div><dt>Forma de pago</dt><dd>${esc(pagos[c.forma_pago] || 'A consultar')}</dd></div>
+    <div class="cuota-total"><dt>Total mensual</dt><dd>${esc(moneda(c.total))}</dd></div>
+  </dl><p class="foot">El medio de pago no cambia el importe: no tiene descuentos ni recargos.</p>${c.descuento_porcentaje > 0 ? `<p class="promo-nota"><strong>Tu promoción:</strong> ${esc(c.descuento_motivo)}</p><p class="foot">Esta promoción de tu cuenta se mantiene hasta que administración la cambie o quite.</p>` : '<p class="foot">Sin promoción especial aplicada.</p>'}`;
+}
+function vehiculosPortal(vehiculos) {
+  if (!vehiculos.length) return '<p>Todavía no hay vehículos registrados en esta cuenta.</p>';
+  const lista = autos => `<ul class="vehicle-list">${autos.map(v => `<li class="vehicle-item"><h3>${esc(v.descripcion)}</h3>${MOIO_UI.patente(v.patente)}<p>Pertenece a: <strong>${esc(v.pertenece_a || 'No informado')}</strong></p></li>`).join('')}</ul>`;
+  return lista(vehiculos);
+}
+let detenerDisenoResponsive = () => {};
+function mostrar(s) {
+  detenerDisenoResponsive();
+  if (s.cuota && (s.cuota.recargo_porcentaje !== 0 || s.cuota.recargo_importe !== 0)) s = {...s, cuota: null};
+  const banner = estadoBanner(s.estado);
+  $("entry").classList.add("hidden");
+  $("cuenta").classList.remove("hidden");
+  $("cbody").innerHTML = `
+    <header class="account-head">
+      <div class="account-brand"><img src="logo-blanco.png" alt="MOIO Racing"><div><p class="eyebrow">Plan Socios</p><h1>Mi cuenta</h1></div></div>
+      <button class="btn" id="salir" type="button">Salir</button>
+    </header>
+    <div class="account-grid">
+      <div class="account-main">
+        <section class="card account-status" aria-label="Estado de tu cuenta">
+          <div class="kv"><span>N° de socio</span><strong class="socio-number">${esc(s.nro)}</strong></div>
+          <div class="${banner.className}" role="group" aria-label="Estado del plan"><b>${esc(banner.title)}</b><span>${esc(banner.body)}</span></div>
+          <div class="mobile-summary-total"><span>Cuota mensual</span><strong>${typeof s.cuota?.total === 'number' && Number.isFinite(s.cuota.total) && s.cuota.total >= 0 ? esc(MOIO_UI.dinero(s.cuota.total)) : 'A consultar'}</strong></div>
+          <h2 class="next-title">Qué podés hacer ahora</h2><p class="summary-next">${esc(banner.next)}</p>
+        </section>
+        <section class="card account-billing" aria-label="Detalle de tu cuota">
+          <h2>Tu cuota mensual</h2>
+          ${detalleCuota(s.cuota, s.cantidad_autos_plan)}
+          <p class="foot">Cuota mensual de tu cuenta. No es un comprobante de pago.</p>
+        </section>
+        <section class="card account-vehicles" aria-label="Tus vehículos">
+          <h2>Tus vehículos</h2><p>Autos en tu plan: <strong>${esc(s.cantidad_autos_plan)}</strong></p>
+          ${vehiculosPortal(s.vehiculos)}
+          <p class="foot">Si falta un vehículo o hay un dato incorrecto, avisale a administración.</p>
+        </section>
+        <section class="card account-history" aria-labelledby="historialTitle">
+          <h2 id="historialTitle">Historial de arreglos</h2>
+          <p class="historial-texto">${esc(typeof s.historial_arreglos === 'string' && s.historial_arreglos.trim() ? s.historial_arreglos : 'Todavía no hay arreglos registrados.')}</p>
+        </section>
+        <section class="card account-guide">
+          <h2>Cómo usar tu Plan Socios</h2>
+          <p>El plan ofrece descuentos en mano de obra. <strong>Los repuestos no están incluidos en ese descuento.</strong></p>
+          <ol class="plan-steps">
+            <li><strong>Coordiná tu turno.</strong> Usá el botón Pedir un turno.</li>
+            <li><strong>Identificate como socio.</strong> Indicá tu número <strong>${esc(s.nro)}</strong> al comunicarte o llevar tu vehículo.</li>
+            <li><strong>Consultá el beneficio del trabajo.</strong> Antes de confirmar el arreglo, consultá el descuento. Si el plan está suspendido o de baja, hablá primero con administración.</li>
+          </ol>
+        </section>
+      </div>
+      <aside class="account-side" aria-label="Ayuda y contacto">
+        <section class="card account-contact">
+          <h2>Hablá con el taller</h2>
+          <h3>Consultas sobre el plan</h3><p><strong>Estás a punto de enviar un mensaje a ADMINISTRACIÓN para consultar acerca de tu plan.</strong></p>
+          <div class="wa-list">${wa(WHATSAPP_ADMIN, `¡Hola! Soy el socio N° ${s.nro}. Quiero comunicarme con administración por un dato relacionado con mi cuenta del Plan Socios.`, "Consultar sobre mi plan")}</div>
+          <h3>Comprobante de pago</h3>
+          <p>Mandalo a administración y adjuntá el archivo o la foto en WhatsApp. Enviarlo no cambia automáticamente el estado de tu cuenta.</p>
+          <div class="wa-list">${wa(WHATSAPP_ADMIN, `¡Hola! Soy el socio N° ${s.nro}. Te envío mi comprobante de pago.`, "Enviar comprobante de pago")}</div>
+          <h3>Turnos para el taller</h3><p><strong>Estás a punto de mandar un mensaje al taller para sacar un turno.</strong></p>
+          <div class="wa-list">${wa(WHATSAPP_TURNOS, "¡Hola! Soy socio y quisiera sacar un turno para mi vehículo.", "Pedir un turno")}</div>
+          ${!waDisponible(WHATSAPP_ADMIN) ? '<p class="foot">El contacto de administración todavía no está disponible. Las consultas y el envío de comprobantes se habilitarán cuando esté confirmado.</p>' : ''}
+          ${!waDisponible(WHATSAPP_TURNOS) ? '<p class="foot">El contacto para turnos todavía no está disponible.</p>' : ''}
+          <address>MOIO Racing<br>Arieta 4989, Tablada</address>
+        </section>
+        <section class="card account-payments">
+          <h2>Sobre tu estado y los pagos</h2>
+          <p>Administración registra los pagos y cambia los estados manualmente. Si ya pagaste y el estado no coincide, avisale para que lo revise.</p>
+          <p>No se paga desde este portal. Para consultar cómo abonar o resolver una diferencia, escribile a administración.</p>
+        </section>
+      </aside>
+    </div>
+  `;
+  const media = window.matchMedia?.('(max-width: 759px)');
+  if (media) {
+    const cuerpo = $("cbody"), contacto = cuerpo.querySelector('.account-contact');
+    const adaptar = () => {
+      if (media.matches) cuerpo.querySelector('.account-status').after(contacto);
+      else cuerpo.querySelector('.account-side').prepend(contacto);
+    };
+    adaptar(); media.addEventListener('change', adaptar);
+    detenerDisenoResponsive = () => media.removeEventListener('change', adaptar);
+  }
+  $("cuenta").focus();
+  $("salir").addEventListener("click", () => { detenerDisenoResponsive(); $("cbody").innerHTML = ""; $("cuenta").classList.add("hidden"); $("entry").classList.remove("hidden"); $("dni").value = ""; $("dni").focus(); });
+}
+$("enter").addEventListener("click", entrar);
+for (const id of ["dni"]) $(id).addEventListener("keydown", event => { if (event.key === "Enter") entrar(); });
+$('dni').value = ejemplo.documento();
+</script>
+</body>
+</html>

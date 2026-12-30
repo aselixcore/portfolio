@@ -1,0 +1,40 @@
+.patente-visual{position:relative;display:inline-block;width:166px;max-width:100%;aspect-ratio:1905/825;vertical-align:middle;flex-shrink:0;line-height:1}
+.patente-visual img{display:block;width:100%;height:100%;object-fit:contain}
+.patente-visual>span{position:absolute;left:5%;right:5%;top:31%;bottom:9%;display:flex;align-items:center;justify-content:center;font:600 28px/1 Oswald,monospace;letter-spacing:1px;color:#111;white-space:nowrap}
+.patente-visual.clasica{aspect-ratio:1770/898}
+.patente-visual.clasica>span{top:31%;bottom:20%;color:#fff;font-size:30px}
+.patente-texto{overflow-wrap:anywhere;font-weight:600}
+.preview-patente{grid-column:1/-1;min-height:24px}
+.vehicle-item .patente-visual{width:166px}
+@media(max-width:420px){.vehicle-item{grid-template-columns:1fr}.vehicle-item .patente-visual{justify-self:start}}
+.wa-list a,.wa-list [aria-disabled]{gap:10px;border-color:#168746;color:#126c39;background:#e7f6ec}
+.wa-list a:hover{background:#d0eedb;border-color:#126c39}
+.wa-list img{width:24px;height:24px;object-fit:contain;flex-shrink:0}
+.wa-list [aria-disabled]{opacity:.7;border-color:#168746;color:#126c39}
+@media(prefers-color-scheme:dark){.wa-list a,.wa-list [aria-disabled]{background:#12351f;color:#8ae6ac;border-color:#4ac578}.wa-list a:hover{background:#1e4b2d}}
+:root[data-theme="dark"] .wa-list a,:root[data-theme="dark"] .wa-list [aria-disabled]{background:#12351f;color:#8ae6ac;border-color:#4ac578}
+.cuota-detalle{margin:0}.cuota-detalle>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cuota-detalle dd{white-space:nowrap;text-align:right;font-weight:600}.cuota-detalle .cuota-total{font-size:18px}.promo-nota{overflow-wrap:anywhere;margin:12px 0}.danger{color:var(--bad,#b00020)!important}
+
+.detalle-socio h3{margin:24px 0 12px;font-size:18px}.detalle-socio p{overflow-wrap:anywhere}.detalle-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.detalle-datos dt{font-size:12px;color:var(--muted);margin-bottom:4px}.detalle-datos dd{margin:0;font-weight:600;overflow-wrap:anywhere}.detalle-lista{list-style:none;padding:0;margin:0}.detalle-lista li{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.detalle-lista li>div{margin:8px 0}.detalle-lista p{color:var(--muted);font-size:14px}.detalle-socio .cuota-detalle{font-size:14px}.detalle-socio .mact{flex-wrap:wrap}@media(max-width:599px){.detalle-datos{grid-template-columns:1fr}.detalle-socio .cuota-detalle>div{flex-wrap:wrap}.detalle-socio .cuota-detalle dd{margin-left:auto}}
+
+.historial-texto{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.modal textarea{width:100%;min-height:180px;padding:12px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:4px;font:inherit;line-height:1.6;resize:vertical}
+.modal textarea:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+.top .btn.ghost{color:#fff;border-color:#8a8a92;min-height:44px}
+@media(max-width:720px){.top{flex-wrap:wrap;padding:12px}.top .who{margin-left:auto;flex-wrap:wrap;justify-content:flex-end;gap:8px}.top .btn{padding:0 12px;min-height:44px}.top #themeToggle{font-size:14px}}
+
+.respaldo-bar{margin:16px 0 24px;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.respaldo-bar p{margin-top:10px;line-height:1.6;overflow-wrap:anywhere}
+#recordatorioRespaldo{margin:auto;padding:24px;max-width:620px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text)}
+#recordatorioRespaldo::backdrop{background:rgba(0,0,0,.65)}
+#recordatorioRespaldo h2{font:600 24px Oswald,sans-serif;line-height:1.35}
+#recordatorioRespaldo p{margin:16px 0;line-height:1.6}
+.respaldo-acciones{display:flex;flex-wrap:wrap;gap:12px}.respaldo-acciones .btn,.respaldo-bar .btn{height:auto;min-height:48px;padding:12px 16px;white-space:normal}
+
+.mensaje-whatsapp h3{margin:20px 0 10px;font-size:16px}.mensaje-whatsapp p{overflow-wrap:anywhere}.mensaje-whatsapp .mact{flex-wrap:wrap}
+
+.modal-form .form-header{position:sticky;top:0;z-index:2;background:var(--surface);padding-bottom:16px}
+.modal-form .form-actions{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.modal-form .form-actions .btn{height:auto;min-height:42px;padding:10px 14px;white-space:normal}
+.modal-form input,.modal-form select,.modal-form textarea{scroll-margin-top:150px}

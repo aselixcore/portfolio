@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java JDK Launcher · Demo</title><link rel="stylesheet" href="desktop.css"></head>
+<body>
+<main id="desktop">
+<button id="open"><img src="icon.png" alt="">JDK Launcher</button>
+<section class="win" id="app" aria-label="Java JDK Launcher">
+<header><img src="icon.png" alt="">Java JDK Launcher</header>
+<div class="appcontent">
+<img src="banner.png" class="banner" alt="JDKLauncher. Open isolated terminal sessions">
+<div class="content">
+<label>Detected JDK Installations: <input id="find" type="search" placeholder="Filter by name, version, path or source...  [Ctrl+F]"></label>
+<div id="list" aria-label="JDKs"></div>
+<div class="fields">
+<label>Terminal: <select id="shell"><option>PowerShell</option><option>CMD</option><option>Windows Terminal (PS)</option><option>Windows Terminal (CMD)</option><option>Git Bash</option><option>WSL</option></select></label>
+<label>Build tool: <select id="tools"><option value="">None</option><option value="Maven">Maven 3.9.9</option><option value="Gradle">Gradle 8.10.2</option></select></label>
+</div>
+<div class="buttons"><button id="launch">Open Terminal &nbsp;[Enter]</button><button id="add">Add Path</button><button id="refresh">Refresh &nbsp;[F5]</button><button id="about">About</button><button id="mode">Theme</button></div>
+<div class="buttons"><button id="run">Run Command...</button><button id="wt">WT Profiles</button><button id="download">Download JDK...</button></div>
+</div>
+<footer id="status" role="status"></footer>
+</div></section>
+</main>
+<nav id="bar" aria-label="Tasks"><button id="home" aria-label="Show desktop">⊞</button><div id="tasks"></div><time></time></nav>
+<dialog id="pop"><form><h2></h2><div id="contents"></div><div class="buttons"><button type="button" id="cancel">Close</button><button id="save">Save</button></div></form></dialog>
+<script src="desktop.js"></script></body></html>

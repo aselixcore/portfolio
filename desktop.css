@@ -1,0 +1,384 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    13px 'Segoe UI',
+    Arial,
+    sans-serif;
+  background: #152640;
+  color: #fff;
+}
+#desktop {
+  height: calc(100dvh - 44px);
+  position: relative;
+  overflow: hidden;
+  background-color: #172f4f;
+  background-image: url('wall.svg');
+  background-size: cover;
+  background-position: center;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  background: var(--sheet);
+  padding: 5px 9px;
+  border-radius: 5px;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+button:hover {
+  background: #768ca337;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4a97ff;
+  outline-offset: -2px;
+}
+#open {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  margin: 14px 4px;
+  font-size: 12px;
+}
+#open img {
+  width: 46px;
+}
+.win,
+dialog {
+  --base: white;
+  --sheet: white;
+  --border: #ddd;
+  --soft: #fff1ed;
+  color: #111;
+  background: var(--base);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 42px #0004;
+  overflow: hidden;
+}
+.win {
+  width: min(900px, 96%);
+  position: absolute;
+  max-height: 99%;
+  display: flex;
+  flex-direction: column;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+body.dark .win,
+body.dark dialog {
+  --base: #121212;
+  --sheet: #202020;
+  --border: #383838;
+  --soft: #422219;
+  color: #fafafa;
+  color-scheme: dark;
+}
+.win[hidden],
+[hidden] {
+  display: none !important;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  height: 33px;
+  flex: none;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+  background: var(--sheet);
+  font-size: 12px;
+}
+header img,
+#tasks img {
+  width: 17px;
+}
+header span {
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+header button {
+  border-radius: 0;
+  width: 38px;
+  font: 16px Arial;
+  height: 100%;
+}
+header button:last-child:hover {
+  background: #ba241b;
+  color: white;
+}
+.appcontent {
+  overflow: auto;
+}
+.banner {
+  display: block;
+  width: 100%;
+  height: clamp(64px, 17vh, 120px);
+}
+.content {
+  padding: 15px 18px;
+  display: grid;
+  gap: 8px;
+}
+label,
+.buttons,
+.fields {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+label {
+  font-weight: 600;
+}
+label input {
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+}
+.content > label {
+  color: #bc2909;
+}
+.dark .content > label {
+  color: #ff8065;
+}
+input,
+select {
+  color: #151515;
+}
+.dark input,
+.dark select {
+  color: #fff;
+}
+#list {
+  height: clamp(134px, 36vh, 250px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--sheet);
+  padding: 3px;
+}
+#list div {
+  display: flex;
+  align-items: stretch;
+}
+#list button {
+  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#list button:first-child {
+  flex: 1;
+}
+#list button:last-child {
+  font-weight: 700;
+  font-size: 15px;
+  padding-inline: 12px;
+}
+#list .selected,
+#list div:hover {
+  background: var(--soft);
+}
+#list .selected {
+  outline: 1px solid #f03711;
+  outline-offset: -1px;
+  border-radius: 4px;
+}
+select {
+  width: 194px;
+  font-weight: 400;
+}
+.fields {
+  gap: 14px;
+}
+.buttons button,
+#contents a {
+  background: #d8300e;
+  border-radius: 6px;
+  color: white;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.buttons button:hover,
+#contents a:hover {
+  background: #b8280a;
+}
+footer {
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  padding: 7px 18px;
+}
+#bar,
+#tasks,
+#tasks button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bar {
+  height: 44px;
+  padding: 0 10px;
+  background: #101925;
+}
+#home {
+  font-size: 22px;
+}
+time {
+  margin-left: auto;
+  flex: none;
+}
+#tasks {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#tasks button {
+  max-width: 182px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-bottom: 2px solid #6684a6;
+  background: #ffffff10;
+  flex: none;
+}
+#tasks button.active {
+  background: #ffffff24;
+  border-color: #80caff;
+}
+.win.terminal {
+  width: min(660px, 95%);
+  height: min(370px, 92%);
+  background: #0d1016;
+  color: #f2f4ff;
+  border-color: #38445a;
+}
+.terminal header {
+  background: #242c39;
+  color: white;
+}
+.screen {
+  overflow: auto;
+  padding: 14px;
+  flex: 1;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
+.screen form {
+  display: flex;
+  align-items: center;
+  color: #96caff;
+}
+.screen input {
+  flex: 1;
+  min-width: 40px;
+  background: none;
+  color: white;
+  border: 0;
+  padding: 2px 5px;
+}
+dialog {
+  width: min(94%, 465px);
+  padding: 20px;
+  max-height: 95%;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #0007;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 15px;
+}
+#contents {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+#contents input,
+#contents textarea {
+  width: 100%;
+}
+#contents textarea {
+  min-height: 120px;
+  resize: vertical;
+  font: 13px monospace;
+}
+#contents button {
+  text-align: left;
+  border: 1px solid var(--border);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#cancel {
+  background: #646973;
+}
+dialog .buttons {
+  justify-content: flex-end;
+}
+@media (max-width: 720px) {
+  .content {
+    padding: 10px;
+  }
+  .content > label {
+    display: grid;
+    gap: 5px;
+  }
+  .fields {
+    display: grid;
+    gap: 4px;
+  }
+  .fields label {
+    justify-content: space-between;
+  }
+  .buttons {
+    gap: 5px;
+  }
+  .buttons button {
+    padding: 7px;
+  }
+  #list {
+    height: 160px;
+  }
+  #list button {
+    padding: 6px;
+  }
+  .banner {
+    height: auto;
+  }
+  .win {
+    width: 99%;
+  }
+  footer {
+    padding: 6px;
+  }
+  .screen {
+    font-size: 12px;
+  }
+  #tasks button {
+    max-width: 120px;
+  }
+}

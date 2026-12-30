@@ -1,0 +1,80 @@
+.mobile-summary-total{display:none}
+@media(max-width:759px){
+  .visual-panel{height:clamp(130px,19svh,160px);min-height:130px;max-height:160px;background-position:center 58%}
+  .login-content{width:calc(100% - 40px);margin:0 20px;padding:24px 0 32px}
+  .brand-logo{max-width:280px;margin:0 0 18px}
+  .racing-login h1{font-size:30px}
+  .racing-login label{margin-top:16px;font-size:15px}
+  .racing-login .btn,.account .btn{min-height:48px;height:auto}
+  .racing-login .subtext{font-size:13px;line-height:1.5}
+  .account{padding:12px 12px 28px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .account-head{padding:12px;margin-bottom:12px;gap:12px}
+  .account-brand{min-width:0;gap:10px}
+  .account-brand img{width:78px}
+  .account-head h1{font-size:24px}
+  .account-head .btn{padding:0 14px;flex-shrink:0}
+  .account-grid,.account-main,.account-side{gap:14px}
+  .account .card{padding:16px;border-radius:10px;min-width:0}
+  .account h2{font-size:24px;margin-bottom:10px}
+  .account p,.account .foot,.plan-steps{font-size:16px;line-height:1.6}
+  .account .kv{padding-bottom:12px;gap:12px}
+  .socio-number{font-size:30px}
+  .account-status .banner{padding:12px;margin-bottom:0}
+  .account-status .banner b{font-size:23px;margin-bottom:4px}
+  .account-status .banner span{font-size:16px;line-height:1.45;display:block}
+  .account .mobile-summary-total{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding-top:12px}
+  .mobile-summary-total span{font-size:16px;color:var(--muted)}
+  .mobile-summary-total strong{font:600 25px/1.2 Oswald,sans-serif;overflow-wrap:anywhere;max-width:100%}
+  .account-status .next-title{display:none}
+  .summary-next{margin-top:10px;color:var(--muted)}
+  .account-contact h3{margin:16px 0 6px;font-size:16px}
+  .account-contact h3:first-of-type{margin-top:0}
+  .account-contact .wa-list{margin-top:10px}
+  .account-contact .wa-list>*{min-height:48px;font-size:16px;padding:10px 12px}
+  .account-contact address{margin-top:14px;padding-top:12px}
+  .account-contact .foot{margin-top:12px}
+  .account-contact .wa-list [aria-disabled]{opacity:1}
+  .account :is(button,a,input):focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .account .cuota-detalle>div{flex-wrap:wrap;gap:4px 12px;padding:10px 0}
+  .account .cuota-detalle dt{flex:1 1 120px;font-size:16px;line-height:1.45}
+  .account .cuota-detalle dd{margin-left:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:16px}
+  .account .cuota-detalle .cuota-total{border-bottom:0;padding-top:14px}
+  .account .cuota-total dt,.account .cuota-total dd{font-size:19px;font-weight:700}
+  .account-billing .promo-nota{background:var(--okbg);border-left:3px solid var(--ok);padding:10px 12px;border-radius:4px;margin:12px 0 0}
+  .account-billing .foot{margin-top:10px}
+  .vehicle-list{margin-top:10px}
+  .vehicle-item{padding:12px 0;gap:6px 12px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .vehicle-item h3{font-size:16px;line-height:1.4}
+  .vehicle-item .patente-visual{width:140px;justify-self:end}
+  .vehicle-item .patente-visual>span{font-size:24px}
+  .vehicle-item .patente-visual.clasica>span{font-size:25px}
+  .vehicle-item p{grid-column:1/-1;font-size:16px}
+  .plan-steps{padding-left:20px;margin-top:12px}
+  .plan-steps li+li{margin-top:10px}
+}
+@media(max-width:359px){
+  .account-brand img{width:62px}
+  .account-brand{gap:8px}
+  .vehicle-item{grid-template-columns:1fr}
+  .vehicle-item .patente-visual{justify-self:start}
+}
+.account p,.account .foot,.account .banner span,.plan-steps{font-family:Inter,sans-serif;font-size:1rem;line-height:1.6}
+.account .eyebrow{font-size:.75rem}
+.account .cuota-detalle{font-family:Inter,sans-serif}
+.account .banner b{text-transform:none;letter-spacing:normal}
+.account :is(button,a,input):focus-visible{outline:3px solid var(--bad);outline-offset:3px}
+.racing-login .err{font:500 1rem/1.5 Inter,sans-serif;overflow-wrap:anywhere}
+.racing-login .err:focus{outline:2px solid #FF8A9B;outline-offset:4px}
+@media(max-width:759px){
+  .racing-login label,.racing-login .subtext{font-size:1rem;line-height:1.5}
+  .account-contact h3,.account-contact .wa-list>*{font-size:1rem}
+  .account .cuota-detalle dt,.account .cuota-detalle dd,.vehicle-item h3,.vehicle-item p,.mobile-summary-total span{font-size:1rem}
+  .account .cuota-total dt,.account .cuota-total dd{font-size:1.1875rem}
+}
+@media(prefers-reduced-motion:reduce){.account *,.racing-login *{scroll-behavior:auto!important}}
+
+.account p,.account .cuota-detalle{overflow-wrap:anywhere}
+.account .wa-list [aria-disabled]{opacity:1}
+@media(max-width:759px){.account-head{flex-wrap:wrap}.account-brand>div{min-width:0}}
+
+:root{color-scheme:dark}

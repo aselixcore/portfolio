@@ -1,39 +1,41 @@
-# Alexis Zapia — Portfolio
+# Alexis Zapia · Portfolio
 
-Portfolio personal en forma de editor de código navegable. Cada sección de mi CV
-(experiencia, proyectos, stack, educación, certificaciones, contacto) es un
-"archivo" abrible desde un explorador lateral, con resaltado de sintaxis según
-su extensión y una terminal funcional para navegar escribiendo comandos.
+[Abrir el portfolio](https://aselixcore.github.io/portfolio/)
 
-Antes de entrar al editor, una intro simula el arranque de una Commodore 64
-cargando un cassette — con sonido generado en vivo con Web Audio, sin archivos
-de audio externos.
+Desarrollo Java y soporte IT. El sitio está disponible en español e inglés,
+con dos demos interactivas que se ejecutan en el navegador.
 
-**Sitio en vivo:** https://aselixcore.github.io/portfolio/
+- **MOIO Racing** permite probar el portal del socio y el panel del taller.
+  Los datos son ficticios, se guardan en memoria y se descartan al recargar.
+  La demo funciona sin conectarse al sistema de producción.
+- **[JDK Launcher](https://github.com/aselixcore/JDKLauncher)** simula un
+  escritorio con distintos entornos de Java. La terminal usa Rust compilado a
+  WebAssembly. Los comandos se simulan dentro de la página.
 
-## Stack
+## Ejecución local
 
-- HTML, CSS y JavaScript vanilla — sin frameworks, sin build tools, sin
-  dependencias externas (más allá de una fuente de Google Fonts).
-- Todo vive en un único `index.html`, pensado para desplegarse tal cual en
-  GitHub Pages.
+Desde la raíz del repositorio, con Python 3 instalado, ejecutá lo siguiente.
 
-## Correr en local
-
-No requiere instalación. Cloná el repo y abrí `index.html` en el navegador:
-
-```bash
-git clone https://github.com/aselixcore/aselixcore.github.io.git
-cd aselixcore.github.io
-open index.html   # o doble clic en el archivo
+```sh
+python -m http.server 8732 --bind 127.0.0.1
 ```
 
-## Contacto
+Abrí [la página local](http://127.0.0.1:8732/). El servidor HTTP permite
+cargar WebAssembly y las demos. El binario `core.wasm` ya está incluido.
 
-- Email: ale03.dev@gmail.com
-- GitHub: [github.com/aselixcore](https://github.com/aselixcore)
-- LinkedIn: [linkedin.com/in/alexiszapia](https://linkedin.com/in/alexiszapia)
+## Desarrollo y publicación
 
-## Licencia
+GitHub Pages publica la raíz de la rama `main`. El sitio principal usa
+`index.html`, `style.css` y `main.js`. Los puntos de entrada de las demos son
+`moio-socio.html`, `moio-panel.html` y `jdk.html`.
 
-MIT — ver [LICENSE](./LICENSE).
+Para recompilar la terminal tras editar `lib.rs`, usá Rust estable y rustup.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo build --release --locked --target wasm32-unknown-unknown
+```
+
+Copiá `target/wasm32-unknown-unknown/release/zapia.wasm` a `core.wasm`.
+
+[Licencia](LICENSE) · [Créditos y licencias de los recursos](CREDITOS.txt)
